@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>교사용 대시보드 · Teacher's Oasis</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Jua&family=Nanum+Gothic:wght@400;700;800&family=Single+Day&family=Song+Myung&display=swap');
+
+/* ──────────────────────────────────────
+   CSS 변수 & 테마
+────────────────────────────────────── */
+:root {
+    --bg-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    --text-main: #ffffff; --text-sub: #94a3b8;
+    --accent-1: #38bdf8; --accent-1-glow: rgba(56,189,248,0.4); --accent-2: #fbbf24;
+    --panel-bg: rgba(0,0,0,0.4); --panel-bg-inner: rgba(0,0,0,0.2);
+    --border-color: rgba(255,255,255,0.1); --font-family: 'Nanum Gothic', sans-serif;
+    --note-1: #ffe066; --note-2: #ff9a76; --note-3: #a8e6cf;
+    --note-4: #dcd6f7; --note-5: #ffc4d6; --note-6: #84dfff; --note-text: #1a1a2e;
+    --folder-accent: rgba(56,189,248,0.15);
+}
+body.theme-color-pink {
+    --bg-gradient: linear-gradient(135deg,#ffe2e2 0%,#ffc3c3 100%);
+    --text-main:#4a154b; --text-sub:#7a437b; --accent-1:#d81b60;
+    --accent-1-glow:rgba(216,27,96,0.3); --accent-2:#e64a19;
+    --panel-bg:rgba(255,255,255,0.65); --panel-bg-inner:rgba(255,255,255,0.45);
+    --border-color:rgba(0,0,0,0.08);
+    --note-1:#1565c0; --note-2:#2e7d32; --note-3:#e65100; --note-4:#6a1b9a; --note-5:#00838f; --note-6:#f9a825; --note-text:#ffffff;
+    --folder-accent:rgba(216,27,96,0.12);
+}
+body.theme-color-sky {
+    --bg-gradient: linear-gradient(135deg,#e0f2fe 0%,#bae6fd 100%);
+    --text-main:#0f172a; --text-sub:#334155; --accent-1:#0284c7;
+    --accent-1-glow:rgba(2,132,199,0.3); --accent-2:#ea580c;
+    --panel-bg:rgba(255,255,255,0.65); --panel-bg-inner:rgba(255,255,255,0.45);
+    --border-color:rgba(0,0,0,0.08);
+    --note-1:#c62828; --note-2:#e65100; --note-3:#1b5e20; --note-4:#4a148c; --note-5:#bf360c; --note-6:#0d47a1; --note-text:#ffffff;
+    --folder-accent:rgba(2,132,199,0.12);
+}
+body.theme-color-dark {
+    --bg-gradient: linear-gradient(135deg,#1e293b 0%,#0f172a 100%);
+    --text-main:#ffffff; --text-sub:#94a3b8; --accent-1:#38bdf8;
+    --accent-1-glow:rgba(56,189,248,0.4); --accent-2:#fbbf24;
+    --panel-bg:rgba(0,0,0,0.4); --panel-bg-inner:rgba(0,0,0,0.2);
+    --border-color:rgba(255,255,255,0.1);
+    --note-1:#ffe066; --note-2:#ff9a76; --note-3:#a8e6cf; --note-4:#dcd6f7; --note-5:#ffc4d6; --note-6:#84dfff; --note-text:#1a1a2e;
+    --folder-accent:rgba(56,189,248,0.15);
+}
+body.theme-color-black {
+    --bg-gradient:#0f0f0f;
+    --text-main:#f8fafc; --text-sub:#64748b; --accent-1:#10b981;
+    --accent-1-glow:rgba(16,185,129,0.4); --accent-2:#f59e0b;
+    --panel-bg:rgba(30,30,30,0.8); --panel-bg-inner:rgba(45,45,45,0.6);
+    --border-color:rgba(255,255,255,0.15);
+    --note-1:#ffd93d; --note-2:#ff6b6b; --note-3:#6bcb77; --note-4:#c89afc; --note-5:#ff8fab; --note-6:#4cc9f0; --note-text:#1a1a2e;
+    --folder-accent:rgba(16,185,129,0.12);
+}
+body.theme-color-green {
+    --bg-gradient: linear-gradient(135deg,#dcfce7 0%,#86efac 100%);
+    --text-main:#064e3b; --text-sub:#166534; --accent-1:#047857;
+    --accent-1-glow:rgba(4,120,87,0.3); --accent-2:#b45309;
+    --panel-bg:rgba(255,255,255,0.65); --panel-bg-inner:rgba(255,255,255,0.45);
+    --border-color:rgba(0,0,0,0.08);
+    --note-1:#ad1457; --note-2:#d84315; --note-3:#283593; --note-4:#6a1b9a; --note-5:#e65100; --note-6:#b71c1c; --note-text:#ffffff;
+    --folder-accent:rgba(4,120,87,0.12);
+}
+body.theme-font-nanum { --font-family:'Nanum Gothic',sans-serif; }
+body.theme-font-single { --font-family:'Single Day',cursive; }
+body.theme-font-jua { --font-family:'Jua',sans-serif; }
+body.theme-font-dohyeon { --font-family:'Do Hyeon',sans-serif; }
+body.theme-font-songmyung { --font-family:'Song Myung',serif; }
+
+/* ──────────────────────────────────────
+   베이스
+────────────────────────────────────── */
+*{ box-sizing:border-box; margin:0; padding:0; }
+body {
+    width:100vw; height:100vh; overflow:hidden;
+    background:var(--bg-gradient); color:var(--text-main);
+    font-family:var(--font-family);
+    display:flex; flex-direction:column;
+    padding:14px 18px 14px;
+    gap:10px;
+    transition:background 0.5s ease, color 0.5s ease;
+}
+
+/* ──────────────────────────────────────
+   상단 툴바
+────────────────────────────────────── */
+.top-bar {
+    display:flex; align-items:center; justify-content:space-between;
+    flex-shrink:0;
+}
+.top-left { display:flex; align-items:center; gap:16px; }
+.datetime {
+    font-size:2.6rem; line-height:1; color:var(--text-main);
+    text-shadow:2px 2px 5px rgba(0,0,0,0.2);
+}
+.weather-box {
+    display:flex; align-items:center; gap:12px;
+    font-size:0.9rem; color:var(--text-main); flex-wrap:wrap;
+}
+.weather-section { display:flex; align-items:center; gap:3px; white-space:nowrap; }
+.weather-highlight { color:var(--accent-2); font-size:1rem; }
+.current-temp { color:var(--accent-1); font-size:1.1rem; text-shadow:0 0 10px var(--accent-1-glow); margin:0 2px; }
+.icon-btn {
+    width:40px; height:40px; border-radius:50%;
+    background:var(--panel-bg); backdrop-filter:blur(5px);
+    display:flex; justify-content:center; align-items:center;
+    cursor:pointer; border:1px solid var(--border-color);
+    font-size:1.4rem; transition:all 0.2s; color:var(--text-main);
+    flex-shrink:0;
+}
+.icon-btn:hover { background:var(--panel-bg-inner); transform:scale(1.1); }
+
+/* 설정 드롭다운 */
+.theme-menu {
+    position:fixed; top:62px; right:18px;
+    background:var(--bg-gradient); backdrop-filter:blur(10px);
+    border:1px solid var(--border-color); border-radius:14px;
+    padding:7px; display:none; flex-direction:column; gap:2px;
+    z-index:9000; box-shadow:0 10px 30px rgba(0,0,0,0.3); min-width:180px;
+}
+.theme-option {
+    padding:6px 12px; color:var(--text-main); cursor:pointer;
+    border-radius:9px; transition:background 0.2s; font-size:0.9rem; white-space:nowrap;
+}
+.theme-option:hover { background:var(--panel-bg-inner); color:var(--accent-1); }
+.theme-sep { border-top:1px solid var(--border-color); margin:3px 0; }
+
+/* ──────────────────────────────────────
+   🏖️ OASIS — 타이머 패널 (상단)
+────────────────────────────────────── */
+.oasis-bar {
+    display:flex; gap:10px; flex-shrink:0;
+    height:92px;
+}
+.oasis-card {
+    flex:1; background:var(--panel-bg); backdrop-filter:blur(8px);
+    border:1px solid var(--border-color); border-radius:14px;
+    padding:12px 16px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    position:relative; overflow:hidden;
+    transition:border-color 0.3s;
+}
+.oasis-card:hover { border-color:var(--accent-1); }
+.oasis-card-top {
+    display:flex; justify-content:space-between; align-items:center;
+}
+.oasis-label {
+    font-size:0.82rem; color:var(--text-sub); display:flex; align-items:center; gap:5px;
+}
+.oasis-meta {
+    font-size:1.05rem; font-weight:bold; color:var(--text-main);
+    display:flex; align-items:center; gap:8px;
+}
+.oasis-dday {
+    font-size:1.1rem; font-weight:bold; color:var(--accent-2);
+    background:rgba(0,0,0,0.15); padding:1px 8px; border-radius:99px;
+}
+.oasis-card-bottom { display:flex; flex-direction:column; gap:4px; }
+.bar-track {
+    width:100%; height:10px; background:var(--panel-bg-inner);
+    border-radius:99px; overflow:hidden; border:1px solid var(--border-color);
+}
+.bar-fill {
+    height:100%; border-radius:99px;
+    transition:width 1s ease;
+    position:relative; min-width:4px;
+}
+.bar-fill::after {
+    content:''; position:absolute; right:0; top:0; bottom:0;
+    width:20px; background:rgba(255,255,255,0.3); border-radius:99px; filter:blur(3px);
+}
+.bar-fill.fill-day   { background:linear-gradient(90deg,#10b981,#34d399); }
+.bar-fill.fill-vac   { background:linear-gradient(90deg,var(--accent-1),#a78bfa,var(--accent-2)); }
+.bar-fill.fill-golden {
+    background:linear-gradient(90deg,#f59e0b,#fbbf24,#fde68a);
+    box-shadow:0 0 10px rgba(251,191,36,0.7);
+    animation:glow 1.4s ease-in-out infinite;
+}
+@keyframes glow { 0%,100%{box-shadow:0 0 8px rgba(251,191,36,0.6);} 50%{box-shadow:0 0 22px rgba(251,191,36,1),0 0 40px rgba(251,191,36,0.3);} }
+.bar-row {
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:0.78rem;
+}
+.bar-pct { color:var(--accent-1); font-weight:bold; }
+.bar-msg { color:var(--text-sub); }
+
+/* 오아시스 설정 버튼 */
+.oasis-cfg-btn {
+    background:none; border:none; cursor:pointer; color:var(--text-sub);
+    font-size:0.95rem; padding:0; transition:color 0.2s; line-height:1;
+}
+.oasis-cfg-btn:hover { color:var(--accent-1); }
+
+/* ──────────────────────────────────────
+   🗂️ 폴더 패널 (하단 3열, 나머지 공간 꽉 채움)
+────────────────────────────────────── */
+.folder-area {
+    flex:1; display:flex; gap:10px; min-height:0;
+}
+.folder-col {
+    flex:1; display:flex; flex-direction:column; gap:0; min-width:0;
+    background:var(--panel-bg); backdrop-filter:blur(6px);
+    border:1px solid var(--border-color); border-radius:14px;
+    overflow:hidden;
+}
+
+/* 폴더 컬럼 헤더 */
+.folder-col-header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:9px 14px 8px;
+    border-bottom:1px solid var(--border-color);
+    flex-shrink:0;
+}
+.folder-col-title-wrap {
+    display:flex; align-items:center; gap:7px;
+}
+.folder-col-icon {
+    font-size:1.1rem; cursor:pointer;
+    transition:transform 0.15s;
+}
+.folder-col-icon:hover { transform:scale(1.15); }
+.folder-col-title {
+    font-size:0.95rem; font-weight:bold; color:var(--text-main);
+    border:none; background:transparent; outline:none;
+    font-family:var(--font-family); width:120px;
+    cursor:pointer;
+}
+.folder-col-title:focus {
+    background:var(--panel-bg-inner); border-radius:5px; padding:1px 5px;
+    cursor:text;
+}
+.folder-col-actions { display:none; }
+.col-action-btn { display:none; }
+
+/* 폴더 아이템 목록 */
+.folder-list {
+    flex:1; overflow-y:auto; padding:8px;
+    display:flex; flex-direction:column; gap:3px;
+}
+.folder-list::-webkit-scrollbar { width:3px; }
+.folder-list::-webkit-scrollbar-thumb { background:var(--border-color); border-radius:3px; }
+/* 폴더 본문 — 순수 빈 공간 */
+.folder-body {
+    flex:1; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:10px; padding:20px; color:var(--text-sub);
+}
+
+/* 재량휴업일 태그 */
+.holiday-tag {
+    display:inline-flex; align-items:center; gap:5px;
+    padding:3px 10px; border-radius:99px; font-size:0.82rem;
+    background:var(--panel-bg-inner); border:1px solid var(--border-color);
+    color:var(--text-main);
+}
+.holiday-tag .htag-del {
+    background:none; border:none; cursor:pointer;
+    color:var(--text-sub); font-size:0.75rem; padding:0; line-height:1;
+    transition:color 0.15s; margin-left:2px;
+}
+.holiday-tag .htag-del:hover { color:#f87171; }
+
+/* 법정공휴일 배지 */
+.kh-badge {
+    display:inline-flex; align-items:center; gap:3px;
+    padding:2px 8px; border-radius:99px; font-size:0.78rem;
+    background:rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.3);
+    color:var(--accent-2);
+}
+.holiday-wrap { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; }
+
+
+/* ──────────────────────────────────────
+   오아시스 설정 모달
+────────────────────────────────────── */
+.modal-overlay {
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,0.82); backdrop-filter:blur(8px);
+    z-index:9500; justify-content:center; align-items:center;
+}
+.modal-overlay.open { display:flex; }
+.modal-box {
+    background:var(--bg-gradient); border:1px solid var(--border-color);
+    border-radius:18px; padding:30px 34px;
+    width:90%; max-width:500px; max-height:88vh; overflow-y:auto;
+    position:relative;
+}
+.modal-title { font-size:1.5rem; color:var(--accent-1); text-align:center; margin-bottom:22px; }
+.modal-close {
+    position:absolute; top:12px; right:16px;
+    background:none; border:none; font-size:1.8rem; color:var(--text-sub);
+    cursor:pointer; line-height:1;
+}
+.modal-close:hover { color:var(--text-main); }
+.modal-section { font-size:0.88rem; color:var(--accent-2); border-bottom:1px solid var(--border-color); padding-bottom:5px; margin:16px 0 10px; }
+.modal-field { display:flex; flex-direction:column; gap:4px; margin-bottom:10px; }
+.modal-field label { font-size:0.85rem; color:var(--text-sub); }
+.modal-field input, .modal-field select {
+    padding:8px 12px; border-radius:9px;
+    border:1px solid var(--border-color); background:var(--panel-bg);
+    color:var(--text-main); font-family:var(--font-family); font-size:0.9rem; outline:none;
+}
+.modal-field input:focus, .modal-field select:focus { border-color:var(--accent-1); }
+.modal-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.modal-save-btn {
+    width:100%; padding:11px; border-radius:10px; border:none;
+    background:var(--accent-1); color:#fff;
+    font-family:var(--font-family); font-size:1rem;
+    cursor:pointer; margin-top:14px; transition:filter 0.15s;
+}
+.modal-save-btn:hover { filter:brightness(0.88); }
+
+/* D-Day 추가 행 */
+.dday-add-row { display:flex; gap:6px; margin-bottom:8px; }
+.dday-add-row input {
+    flex:1; padding:7px 10px; border-radius:8px;
+    border:1px solid var(--border-color); background:var(--panel-bg);
+    color:var(--text-main); font-family:var(--font-family); font-size:0.85rem; outline:none;
+}
+.dday-add-row input:focus { border-color:var(--accent-1); }
+.dday-add-row button {
+    padding:7px 12px; border-radius:8px; border:none;
+    background:var(--accent-1); color:#fff;
+    font-family:var(--font-family); font-size:0.85rem; cursor:pointer;
+}
+.dday-list { display:flex; flex-direction:column; gap:5px; }
+.dday-item {
+    display:flex; align-items:center; gap:8px; padding:6px 10px;
+    background:var(--panel-bg-inner); border-radius:8px;
+    border:1px solid var(--border-color); font-size:0.88rem;
+}
+.dday-item .badge { color:var(--accent-2); font-weight:bold; flex-shrink:0; min-width:52px; }
+.dday-item .name  { flex:1; color:var(--text-main); }
+.dday-item .del   { background:none; border:none; cursor:pointer; color:var(--text-sub); font-size:0.85rem; transition:color 0.15s; }
+.dday-item .del:hover { color:#f87171; }
+
+/* 완료 파티클 */
+@keyframes burst {
+    0%   { transform:translate(0,0) scale(1); opacity:1; }
+    100% { transform:translate(var(--dx),var(--dy)) scale(0); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── 상단 툴바 ── -->
+<div class="top-bar">
+    <div class="top-left">
+        <div class="datetime" id="datetime">로딩 중...</div>
+        <div class="weather-box" id="weather-box">날씨 정보를 불러오는 중...</div>
+    </div>
+    <div class="top-right" style="display:flex;gap:8px;align-items:center;">
+        <div class="icon-btn" id="oasis-open-btn" onclick="openOasisSettings()" title="방학 타이머 설정">🏖️</div>
+        <div class="icon-btn" onclick="toggleThemeMenu()" title="테마 설정">⚙️</div>
+    </div>
+</div>
+
+<!-- 설정 메뉴 -->
+<div class="theme-menu" id="theme-menu">
+    <div style="padding:3px 10px;font-size:0.78rem;color:var(--text-sub);">🎨 색상</div>
+    <div class="theme-option" onclick="applyColor('theme-color-pink')">🌸 핑크</div>
+    <div class="theme-option" onclick="applyColor('theme-color-sky')">☁️ 하늘</div>
+    <div class="theme-option" onclick="applyColor('theme-color-dark')">🌌 다크</div>
+    <div class="theme-option" onclick="applyColor('theme-color-black')">⬛ 블랙</div>
+    <div class="theme-option" onclick="applyColor('theme-color-green')">🌿 그린</div>
+    <div class="theme-sep"></div>
+    <div style="padding:3px 10px;font-size:0.78rem;color:var(--text-sub);">🔤 폰트</div>
+    <div class="theme-option" onclick="applyFont('theme-font-nanum')" style="font-family:'Nanum Gothic'">가 나눔고딕</div>
+    <div class="theme-option" onclick="applyFont('theme-font-single')" style="font-family:'Single Day'">가 싱글데이</div>
+    <div class="theme-option" onclick="applyFont('theme-font-jua')" style="font-family:'Jua'">가 주아</div>
+    <div class="theme-option" onclick="applyFont('theme-font-dohyeon')" style="font-family:'Do Hyeon'">가 도현</div>
+    <div class="theme-option" onclick="applyFont('theme-font-songmyung')" style="font-family:'Song Myung'">가 송명</div>
+    <div class="theme-sep"></div>
+    <div class="theme-option" onclick="exportAllData()">💾 데이터 백업</div>
+    <div class="theme-option" onclick="document.getElementById('import-file').click()">📂 데이터 불러오기</div>
+    <div class="theme-option" onclick="autoDetectLocation()">📍 현재 위치로 날씨 설정</div>
+    <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importAllData(event)">
+</div>
+
+<!-- ── 🏖️ OASIS 타이머 바 ── -->
+<div class="oasis-bar">
+
+    <!-- ① 오늘의 생존율 -->
+    <div class="oasis-card">
+        <div class="oasis-card-top">
+            <div class="oasis-label">✍️ 오늘의 생존율</div>
+            <div class="oasis-meta">
+                <span id="oasis-day-pct" class="bar-pct" style="font-size:1.3rem;">0%</span>
+            </div>
+        </div>
+        <div class="oasis-card-bottom">
+            <div class="bar-track">
+                <div class="bar-fill fill-day" id="oasis-day-bar" style="width:0%"></div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-msg" id="oasis-day-msg">출근 전 🌅</span>
+                <span id="oasis-day-remain" style="font-size:0.78rem;color:var(--text-sub);"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ② 방학 로딩 -->
+    <div class="oasis-card" style="flex:1.5;">
+        <div class="oasis-card-top">
+            <div class="oasis-label">🏖️ 방학 로딩 중...</div>
+            <div class="oasis-meta">
+                <span id="oasis-vac-dday" class="oasis-dday"></span>
+                <span id="oasis-vac-pct" class="bar-pct" style="font-size:1.3rem;">-</span>
+            </div>
+        </div>
+        <div class="oasis-card-bottom">
+            <div class="bar-track">
+                <div class="bar-fill fill-vac" id="oasis-vac-bar" style="width:0%"></div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-msg" id="oasis-vac-msg">🏖️ 버튼을 눌러 방학일을 설정해 주세요</span>
+                <span id="oasis-vac-detail" style="font-size:0.78rem;color:var(--text-sub);"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ③ 커스텀 D-Day (최대 3개 뱃지) -->
+    <div class="oasis-card" style="flex:0.9;">
+        <div class="oasis-card-top">
+            <div class="oasis-label">📌 커스텀 D-Day</div>
+            <button class="oasis-cfg-btn" onclick="openOasisSettings()" title="D-Day 설정">＋설정</button>
+        </div>
+        <div id="oasis-dday-badges" style="display:flex;flex-direction:column;gap:4px;flex:1;justify-content:center;overflow:hidden;">
+            <div style="text-align:center;color:var(--text-sub);font-size:0.8rem;opacity:0.6;">설정에서 D-Day를 추가하세요</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ── 🗂️ 폴더 영역 ── -->
+<div class="folder-area" id="folder-area">
+    <!-- JS로 렌더링 -->
+</div>
+
+<!-- ── 오아시스 설정 모달 ── -->
+<div class="modal-overlay" id="oasis-modal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeOasisSettings()">×</button>
+        <div class="modal-title">🏖️ Oasis 설정</div>
+
+        <div class="modal-section">📅 학기 정보</div>
+        <div class="modal-grid-2">
+            <div class="modal-field">
+                <label>학기 시작일</label>
+                <input type="date" id="cfg-sem-start">
+            </div>
+            <div class="modal-field">
+                <label>방학식 날짜</label>
+                <input type="date" id="cfg-vac-start">
+            </div>
+        </div>
+        <div class="modal-field">
+            <label>D-Day 계산 방식</label>
+            <select id="cfg-mode">
+                <option value="calendar">달력 기준 (전체 일수)</option>
+                <option value="workday">출근일 기준 (주말+공휴일 제외)</option>
+            </select>
+        </div>
+
+        <div class="modal-section">🎌 법정공휴일 (자동 반영)</div>
+        <div style="font-size:0.8rem; color:var(--text-sub); margin-bottom:8px; line-height:1.6;">
+            출근일 기준 계산 시 아래 공휴일을 자동으로 출근일에서 제외합니다.<br>
+            <span style="color:var(--accent-2); font-size:0.75rem;">※ 학기 중(학기시작일~방학식) 해당하는 공휴일만 적용됩니다.</span>
+        </div>
+        <div id="kh-preview" class="holiday-wrap"></div>
+
+        <div class="modal-section">🏫 재량휴업일 / 행사대체일</div>
+        <div style="font-size:0.8rem; color:var(--text-sub); margin-bottom:8px;">직접 날짜를 입력하면 출근일에서 제외됩니다.</div>
+        <div class="dday-add-row" style="margin-bottom:8px;">
+            <input type="text" id="cfg-hday-name" placeholder="예: 재량휴업, 개교기념일">
+            <input type="date" id="cfg-hday-date">
+            <button onclick="addCustomHoliday()">추가</button>
+        </div>
+        <div class="holiday-wrap" id="cfg-hday-list"></div>
+
+        <div class="modal-section">⏰ 출퇴근 시간</div>
+        <div class="modal-grid-2">
+            <div class="modal-field">
+                <label>출근 시간</label>
+                <input type="time" id="cfg-work-start" value="08:30">
+            </div>
+            <div class="modal-field">
+                <label>퇴근 시간</label>
+                <input type="time" id="cfg-work-end" value="16:40">
+            </div>
+        </div>
+
+        <div class="modal-section">📌 커스텀 D-Day</div>
+        <div class="dday-add-row">
+            <input type="text" id="cfg-dday-name" placeholder="예: 공개수업, 현장체험">
+            <input type="date" id="cfg-dday-date">
+            <button onclick="addDday()">추가</button>
+        </div>
+        <div class="dday-list" id="cfg-dday-list"></div>
+
+        <button class="modal-save-btn" onclick="saveOasisSettings()">💾 저장</button>
+    </div>
+</div>
+
+
+<script>
+'use strict';
+/* ══════════════════════════════════════
+   데이터 구조 & 저장
+══════════════════════════════════════ */
+const SK  = 'teacher-oasis-v1';
+const OSK = 'teacher-oasis-cfg-v1';
+
+function dflt() {
+    return {
+        folders: [
+            { id:1, icon:'🔗', title:'프로그램',  items:[] },
+            { id:2, icon:'📚', title:'수업 자료',  items:[] },
+            { id:3, icon:'💼', title:'업무 자료',  items:[] }
+        ],
+        weather: { lat:'37.501509', lng:'127.164348' }
+    };
+}
+
+function dfltOasis() {
+    return {
+        semesterStart: '', vacationStart: '',
+        workStart: '08:30', workEnd: '16:40',
+        mode: 'calendar', ddayList: [], customHolidays: []
+    };
+}
+
+let D  = {};
+let OC = {};
+
+function load() {
+    const s = localStorage.getItem(SK);
+    D = s ? { ...dflt(), ...JSON.parse(s) } : dflt();
+    if (!D.folders) D.folders = dflt().folders;
+    const o = localStorage.getItem(OSK);
+    OC = o ? { ...dfltOasis(), ...JSON.parse(o) } : dfltOasis();
+}
+function save()  { localStorage.setItem(SK,  JSON.stringify(D)); }
+function saveOC(){ localStorage.setItem(OSK, JSON.stringify(OC)); }
+
+/* ══════════════════════════════════════
+   테마
+══════════════════════════════════════ */
+function toggleThemeMenu() {
+    const m = document.getElementById('theme-menu');
+    m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+}
+function applyColor(c) {
+    document.body.classList.remove('theme-color-pink','theme-color-sky','theme-color-dark','theme-color-black','theme-color-green');
+    document.body.classList.add(c);
+    localStorage.setItem('teacher-dash-color', c);
+    document.getElementById('theme-menu').style.display = 'none';
+}
+function applyFont(f) {
+    document.body.classList.remove('theme-font-nanum','theme-font-single','theme-font-jua','theme-font-dohyeon','theme-font-songmyung');
+    document.body.classList.add(f);
+    localStorage.setItem('teacher-dash-font', f);
+    document.getElementById('theme-menu').style.display = 'none';
+}
+document.body.addEventListener('click', e => {
+    if (!e.target.closest('.icon-btn') && !e.target.closest('.theme-menu'))
+        document.getElementById('theme-menu').style.display = 'none';
+});
+
+/* ══════════════════════════════════════
+   시계
+══════════════════════════════════════ */
+function updateClock() {
+    const n = new Date(), d = ['일','월','화','수','목','금','토'];
+    document.getElementById('datetime').innerText =
+        `${n.getMonth()+1}월 ${n.getDate()}일 (${d[n.getDay()]}) ${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')}`;
+}
+
+/* ══════════════════════════════════════
+   날씨
+══════════════════════════════════════ */
+async function updateWeather() {
+    let lat = D.weather.lat, lon = D.weather.lng;
+    async function tryGeo() {
+        return new Promise(resolve => {
+            if (!navigator.geolocation) { resolve(false); return; }
+            navigator.geolocation.getCurrentPosition(
+                pos => { lat = pos.coords.latitude; lon = pos.coords.longitude; resolve(true); },
+                () => resolve(false), { timeout:5000, maximumAge:600000 }
+            );
+        });
+    }
+    if (!lat || !lon || isNaN(parseFloat(lat)) || isNaN(parseFloat(lon))) {
+        const ok = await tryGeo();
+        if (!ok) { document.getElementById('weather-box').innerHTML = '<span style="color:var(--accent-2);">📍 위치를 설정해주세요.</span>'; return; }
+    }
+    try {
+        const [wR,aR] = await Promise.all([
+            fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weathercode,temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul`),
+            fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=pm10,pm2_5&timezone=Asia%2FSeoul`)
+        ]);
+        if (!wR.ok || !aR.ok) throw new Error();
+        const w = await wR.json(), a = await aR.json();
+        if (w.error || a.error) throw new Error();
+        const code=w.current.weathercode, temp=Math.round(w.current.temperature_2m);
+        const mx=Math.round(w.daily.temperature_2m_max[0]), mn=Math.round(w.daily.temperature_2m_min[0]);
+        const rain = w.daily.precipitation_probability_max[0]+'%';
+        const pm10=Math.round(a.current.pm10), pm25=Math.round(a.current.pm2_5);
+        let icon='☀️';
+        if(code>=1&&code<=3)icon='⛅';else if(code>=45&&code<=48)icon='🌫️';
+        else if(code>=51&&code<=67)icon='☔';else if(code>=71&&code<=77)icon='⛄';
+        else if(code>=80&&code<=82)icon='🌧️';else if(code>=95)icon='⛈️';
+        const pl=(v,t)=>{const[s,c]=t===10?(v<=30?['좋음','#22c55e']:v<=80?['보통','#eab308']:v<=150?['나쁨','#f97316']:['매우나쁨','#ef4444']):(v<=15?['좋음','#22c55e']:v<=35?['보통','#eab308']:v<=75?['나쁨','#f97316']:['매우나쁨','#ef4444']);return`<span style="color:${c};font-weight:bold;padding:1px 5px;border-radius:4px;background:${c}22;">${s}</span>`;};
+        document.getElementById('weather-box').innerHTML = `
+            <div class="weather-section">${icon}</div>
+            <div class="weather-section">☔ <span class="weather-highlight">${rain}</span></div>
+            <div class="weather-section">🌡️ <span class="current-temp">${temp}℃</span> <span style="font-size:0.82rem;color:var(--text-sub);">최저 ${mn}℃ · 최고 ${mx}℃</span></div>
+            <div class="weather-section">미세 ${pl(pm10,10)} 초미세 ${pl(pm25,25)}</div>`;
+    } catch(e) {
+        if (lat == D.weather.lat && navigator.geolocation) { const ok=await tryGeo(); if(ok)return updateWeather(); }
+        document.getElementById('weather-box').innerHTML = '<span style="color:#f87171;">날씨 로딩 실패</span>';
+    }
+}
+function autoDetectLocation() {
+    document.getElementById('theme-menu').style.display='none';
+    if (!navigator.geolocation) { alert('이 브라우저는 위치 감지를 지원하지 않습니다.'); return; }
+    navigator.geolocation.getCurrentPosition(
+        pos => {
+            D.weather.lat = pos.coords.latitude.toFixed(6);
+            D.weather.lng = pos.coords.longitude.toFixed(6);
+            save(); updateWeather();
+            alert(`✅ 위치 설정 완료!\n위도: ${D.weather.lat}\n경도: ${D.weather.lng}`);
+        },
+        err => { alert(err.code===1?'❌ 위치 권한이 거부되었습니다.':'❌ 위치 감지 실패'); },
+        { timeout:10000, maximumAge:0, enableHighAccuracy:true }
+    );
+}
+
+/* ══════════════════════════════════════
+   🏖️ OASIS 타이머
+══════════════════════════════════════ */
+function tickOasis() {
+    tickDayBar();
+    tickVacBar();
+    tickDdayBadges();
+}
+
+// ─ 오늘의 생존율
+function tickDayBar() {
+    const now = new Date();
+    const dow = now.getDay();
+    const dayBar  = document.getElementById('oasis-day-bar');
+    const dayPct  = document.getElementById('oasis-day-pct');
+    const dayMsg  = document.getElementById('oasis-day-msg');
+    const dayRem  = document.getElementById('oasis-day-remain');
+
+    if (dow===0||dow===6) {
+        dayBar.style.width='100%'; dayBar.className='bar-fill fill-day';
+        dayPct.textContent='100%'; dayMsg.textContent='🔋 주말! 에너지 충전 중'; dayRem.textContent='';
+        return;
+    }
+
+    const [wsh,wsm] = OC.workStart.split(':').map(Number);
+    const [weh,wem] = OC.workEnd.split(':').map(Number);
+    const nowSec = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
+    const stSec  = wsh*3600 + wsm*60;
+    const edSec  = weh*3600 + wem*60;
+
+    if (nowSec < stSec) {
+        dayBar.style.width='0%'; dayBar.className='bar-fill fill-day';
+        dayPct.textContent='0%'; dayMsg.textContent='출근 전 🌅';
+        const rem = stSec - nowSec;
+        dayRem.textContent = `출근까지 ${fmtTime(rem)}`;
+        return;
+    }
+    if (nowSec >= edSec) {
+        dayBar.style.width='100%'; dayBar.className='bar-fill fill-day';
+        dayPct.textContent='100%'; dayMsg.textContent='🏠 퇴근 완료! 수고하셨습니다'; dayRem.textContent='';
+        return;
+    }
+    const elapsed = nowSec - stSec, total = edSec - stSec;
+    const pct = Math.min(100, Math.round(elapsed/total*100));
+    const rem = edSec - nowSec;
+    dayPct.textContent = pct+'%';
+    dayRem.textContent = `퇴근까지 ${fmtTime(rem)}`;
+
+    if (rem <= 30*60) {
+        dayBar.className='bar-fill fill-golden';
+        dayMsg.textContent = `✨ 퇴근 ${Math.ceil(rem/60)}분 전! 황금빛 마무리`;
+    } else {
+        dayBar.className='bar-fill fill-day';
+        const msgs = ['파이팅! 오늘도 힘차게!','열심히 달리는 중 🏃','절반 왔어요! 조금만 더 💪','막바지 스퍼트! 거의 다 왔어요','마무리 단계 ✅'];
+        dayMsg.textContent = msgs[Math.min(Math.floor(pct/20), msgs.length-1)];
+    }
+    dayBar.style.width = pct+'%';
+}
+
+// ─ 방학 로딩 바
+function tickVacBar() {
+    const vacBar  = document.getElementById('oasis-vac-bar');
+    const vacPct  = document.getElementById('oasis-vac-pct');
+    const vacMsg  = document.getElementById('oasis-vac-msg');
+    const vacDday = document.getElementById('oasis-vac-dday');
+    const vacDet  = document.getElementById('oasis-vac-detail');
+
+    if (!OC.semesterStart||!OC.vacationStart) {
+        vacBar.style.width='0%'; vacPct.textContent='-'; vacDday.textContent='';
+        vacMsg.textContent='🏖️ 버튼을 눌러 방학일을 설정해 주세요'; vacDet.textContent='';
+        return;
+    }
+    const today  = todayDate();
+    const start  = new Date(OC.semesterStart);
+    const end    = new Date(OC.vacationStart);
+    if (isNaN(start)||isNaN(end)) return;
+
+    let total, elapsed;
+    if (OC.mode==='workday') {
+        total   = countWorkdays(start, end);
+        elapsed = today<=start ? 0 : today>=end ? total : countWorkdays(start, today);
+    } else {
+        total   = Math.max(1, daysBetween(start, end));
+        elapsed = today<=start ? 0 : today>=end ? total : Math.min(total, daysBetween(start, today));
+    }
+    const pct = Math.min(100, Math.round(elapsed/total*100));
+    vacBar.style.width = pct+'%';
+    vacPct.textContent = pct+'%';
+
+    const diff = Math.ceil((end - today) / 86400000);
+    if (diff>0) {
+        vacDday.textContent = `D-${diff}`;
+        vacDet.textContent  = `${elapsed}/${total}${OC.mode==='workday'?'출근일':'일'}`;
+        const msgs=['이제 막 시작 🌱','착착 쌓아가는 중 📦','반환점을 향해 달려가는 중 🏃','절반을 넘었어요! 🎯','방학이 보이기 시작했어요 🌅','거의 다 왔어요! 🏁','이제 정말 얼마 안 남았어요! ☀️'];
+        vacMsg.textContent = msgs[Math.min(Math.floor(pct/15), msgs.length-1)];
+    } else if (diff===0) {
+        vacDday.textContent='D-Day!'; vacMsg.textContent='🎉 오늘이 방학식! 축하합니다!';
+        vacBar.style.width='100%'; vacPct.textContent='100%'; vacDet.textContent='';
+    } else {
+        vacDday.textContent=`방학 ${Math.abs(diff)}일째`;
+        vacMsg.textContent='🏖️ 방학 중! 충분히 쉬세요~';
+        vacBar.style.width='100%'; vacPct.textContent='100%'; vacDet.textContent='';
+    }
+}
+
+// ─ 커스텀 D-Day 뱃지
+function tickDdayBadges() {
+    const area = document.getElementById('oasis-dday-badges');
+    if (!area) return;
+    const list = (OC.ddayList||[]).filter(i=>{
+        return Math.ceil((new Date(i.date) - todayDate())/86400000) >= 0;
+    }).slice(0,3);
+    if (!list.length) {
+        area.innerHTML='<div style="text-align:center;color:var(--text-sub);font-size:0.78rem;opacity:0.55;">설정에서 D-Day를 추가하세요</div>';
+        return;
+    }
+    area.innerHTML = list.map(item=>{
+        const diff = Math.ceil((new Date(item.date)-todayDate())/86400000);
+        const badge = diff===0?'D-Day!':`D-${diff}`;
+        return `<div style="display:flex;align-items:center;gap:7px;padding:3px 0;">
+            <span style="color:var(--accent-2);font-weight:bold;font-size:0.92rem;min-width:52px;">${badge}</span>
+            <span style="font-size:0.85rem;color:var(--text-main);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.name}</span>
+        </div>`;
+    }).join('');
+}
+
+// ─ 오아시스 설정 모달
+function openOasisSettings() {
+    document.getElementById('cfg-sem-start').value   = OC.semesterStart||'';
+    document.getElementById('cfg-vac-start').value   = OC.vacationStart||'';
+    document.getElementById('cfg-work-start').value  = OC.workStart||'08:30';
+    document.getElementById('cfg-work-end').value    = OC.workEnd||'16:40';
+    document.getElementById('cfg-mode').value        = OC.mode||'calendar';
+    renderKHPreview();
+    renderCustomHolidays();
+    renderDdayList();
+    document.getElementById('oasis-modal').classList.add('open');
+}
+function closeOasisSettings() {
+    document.getElementById('oasis-modal').classList.remove('open');
+}
+function saveOasisSettings() {
+    OC.semesterStart = document.getElementById('cfg-sem-start').value;
+    OC.vacationStart = document.getElementById('cfg-vac-start').value;
+    OC.workStart     = document.getElementById('cfg-work-start').value||'08:30';
+    OC.workEnd       = document.getElementById('cfg-work-end').value||'16:40';
+    OC.mode          = document.getElementById('cfg-mode').value;
+    saveOC(); closeOasisSettings(); tickOasis();
+}
+
+/* 법정공휴일 미리보기 */
+function renderKHPreview() {
+    const el = document.getElementById('kh-preview');
+    if (!el) return;
+    const start = OC.semesterStart || document.getElementById('cfg-sem-start').value;
+    const end   = OC.vacationStart || document.getElementById('cfg-vac-start').value;
+    if (!start || !end) {
+        el.innerHTML = '<span style="font-size:0.78rem;color:var(--text-sub);opacity:0.6;">학기 시작일·방학일을 먼저 설정하면 해당 구간의 공휴일이 표시됩니다.</span>';
+        return;
+    }
+    const from = new Date(start), to = new Date(end);
+    const hits = KH_HOLIDAYS.filter(h => h.date >= toYMD(from) && h.date <= toYMD(to));
+    if (!hits.length) { el.innerHTML = '<span style="font-size:0.78rem;color:var(--text-sub);opacity:0.6;">해당 구간에 법정공휴일이 없습니다.</span>'; return; }
+    el.innerHTML = hits.map(h =>
+        `<span class="kh-badge">🎌 ${h.date.slice(5)} ${h.name}</span>`
+    ).join('');
+}
+
+/* 재량휴업일 렌더링 */
+function renderCustomHolidays() {
+    const el = document.getElementById('cfg-hday-list');
+    if (!el) return;
+    const list = OC.customHolidays || [];
+    if (!list.length) { el.innerHTML = '<span style="font-size:0.78rem;color:var(--text-sub);opacity:0.55;">아직 추가된 날이 없습니다.</span>'; return; }
+    el.innerHTML = list.map(h =>
+        `<span class="holiday-tag">📅 ${h.date.slice(5)} ${h.name}
+            <button class="htag-del" onclick="removeCustomHoliday('${h.date}')">✕</button>
+        </span>`
+    ).join('');
+}
+
+function addCustomHoliday() {
+    const name = document.getElementById('cfg-hday-name').value.trim();
+    const date = document.getElementById('cfg-hday-date').value;
+    if (!date) return;
+    if (!OC.customHolidays) OC.customHolidays = [];
+    // 중복 방지
+    if (OC.customHolidays.find(h => h.date === date)) return;
+    OC.customHolidays.push({ date, name: name || '재량휴업' });
+    OC.customHolidays.sort((a,b) => a.date.localeCompare(b.date));
+    document.getElementById('cfg-hday-name').value = '';
+    document.getElementById('cfg-hday-date').value = '';
+    renderCustomHolidays();
+}
+
+function removeCustomHoliday(date) {
+    OC.customHolidays = (OC.customHolidays||[]).filter(h => h.date !== date);
+    renderCustomHolidays();
+}
+
+/* 날짜 입력 변경 시 공휴일 미리보기 갱신 */
+document.addEventListener('change', e => {
+    if (e.target.id === 'cfg-sem-start' || e.target.id === 'cfg-vac-start') renderKHPreview();
+});
+
+function addDday() {
+    const name = document.getElementById('cfg-dday-name').value.trim();
+    const date = document.getElementById('cfg-dday-date').value;
+    if (!name||!date) return;
+    if (!OC.ddayList) OC.ddayList=[];
+    OC.ddayList.push({id:Date.now(), name, date});
+    OC.ddayList.sort((a,b)=>a.date.localeCompare(b.date));
+    document.getElementById('cfg-dday-name').value='';
+    document.getElementById('cfg-dday-date').value='';
+    renderDdayList();
+}
+function removeDday(id) {
+    OC.ddayList = OC.ddayList.filter(i=>i.id!==id);
+    renderDdayList();
+}
+function renderDdayList() {
+    const el = document.getElementById('cfg-dday-list');
+    const list = OC.ddayList||[];
+    if (!list.length) { el.innerHTML='<div style="text-align:center;color:var(--text-sub);font-size:0.82rem;padding:6px;">등록된 D-Day가 없습니다</div>'; return; }
+    const today = todayDate();
+    el.innerHTML = list.map(item=>{
+        const diff = Math.ceil((new Date(item.date)-today)/86400000);
+        const badge = diff>0?`D-${diff}`:diff===0?'D-Day!':`D+${Math.abs(diff)}`;
+        return `<div class="dday-item">
+            <span class="badge">${badge}</span>
+            <span class="name">${item.name} <span style="font-size:0.75rem;opacity:0.5;">(${item.date})</span></span>
+            <button class="del" onclick="removeDday(${item.id})">✕</button>
+        </div>`;
+    }).join('');
+}
+
+/* ══════════════════════════════════════
+   🗂️ 폴더 패널 (빈 공간 — 제목만)
+══════════════════════════════════════ */
+function renderFolders() {
+    const area = document.getElementById('folder-area');
+    area.innerHTML = '';
+    D.folders.forEach((folder, fi) => {
+        const col = document.createElement('div');
+        col.className = 'folder-col';
+        col.innerHTML = `
+            <div class="folder-col-header">
+                <div class="folder-col-title-wrap">
+                    <span class="folder-col-icon" title="아이콘 변경 (클릭)" onclick="changeColIcon(${fi})">${folder.icon}</span>
+                    <input class="folder-col-title" value="${esc(folder.title)}"
+                        onchange="updateColTitle(${fi},this.value)" title="클릭하여 제목 수정">
+                </div>
+            </div>
+            <div class="folder-body" id="folder-body-${fi}"></div>`;
+        area.appendChild(col);
+    });
+}
+
+// 컬럼 제목 수정
+function updateColTitle(fi, val) {
+    D.folders[fi].title = val; save();
+}
+
+// 아이콘 변경 (클릭할 때마다 순환)
+const ICONS_COL = ['📁','📂','🔗','💼','📚','🎯','⭐','🧩','🎬','📋','🔖','🗂️','✏️','💡','🏫'];
+function changeColIcon(fi) {
+    const cur = D.folders[fi].icon;
+    const idx = ICONS_COL.indexOf(cur);
+    D.folders[fi].icon = ICONS_COL[(idx+1)%ICONS_COL.length];
+    save(); renderFolders();
+}
+
+/* ══════════════════════════════════════
+   백업 / 불러오기
+══════════════════════════════════════ */
+function exportAllData() {
+    const blob = new Blob([JSON.stringify({D,OC},null,2)],{type:'application/json'});
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href=url; a.download='교사용_오아시스_백업.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    document.getElementById('theme-menu').style.display='none';
+}
+function importAllData(event) {
+    const f=event.target.files[0]; if(!f)return;
+    const r=new FileReader();
+    r.onload=e=>{
+        try {
+            const obj=JSON.parse(e.target.result);
+            if(obj.D) { D={...dflt(),...obj.D}; save(); }
+            if(obj.OC){ OC={...dfltOasis(),...obj.OC}; saveOC(); }
+            location.reload();
+        } catch(err){ alert('파일 형식 오류'); }
+    };
+    r.readAsText(f); event.target.value='';
+    document.getElementById('theme-menu').style.display='none';
+}
+
+/* ══════════════════════════════════════
+   유틸
+══════════════════════════════════════ */
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function todayDate(){ const n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); }
+function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+/* ══════════════════════════════════════
+   📅 법정공휴일 데이터 (2025~2027)
+══════════════════════════════════════ */
+const KH_HOLIDAYS = [
+    // 2025
+    {date:'2025-01-01', name:'신정'},
+    {date:'2025-01-28', name:'설날 연휴'},
+    {date:'2025-01-29', name:'설날'},
+    {date:'2025-01-30', name:'설날 연휴'},
+    {date:'2025-03-01', name:'삼일절'},
+    {date:'2025-05-05', name:'어린이날'},
+    {date:'2025-05-06', name:'어린이날 대체'},
+    {date:'2025-05-05', name:'부처님오신날'},
+    {date:'2025-06-06', name:'현충일'},
+    {date:'2025-08-15', name:'광복절'},
+    {date:'2025-10-03', name:'개천절'},
+    {date:'2025-10-05', name:'추석 연휴'},
+    {date:'2025-10-06', name:'추석'},
+    {date:'2025-10-07', name:'추석 연휴'},
+    {date:'2025-10-08', name:'추석 대체'},
+    {date:'2025-10-09', name:'한글날'},
+    {date:'2025-12-25', name:'크리스마스'},
+    // 2026
+    {date:'2026-01-01', name:'신정'},
+    {date:'2026-02-16', name:'설날 연휴'},
+    {date:'2026-02-17', name:'설날'},
+    {date:'2026-02-18', name:'설날 연휴'},
+    {date:'2026-03-01', name:'삼일절'},
+    {date:'2026-03-02', name:'삼일절 대체'},
+    {date:'2026-05-05', name:'어린이날'},
+    {date:'2026-05-24', name:'부처님오신날'},
+    {date:'2026-05-25', name:'부처님오신날 대체'},
+    {date:'2026-06-06', name:'현충일'},
+    {date:'2026-08-15', name:'광복절'},
+    {date:'2026-08-17', name:'광복절 대체'},
+    {date:'2026-09-24', name:'추석 연휴'},
+    {date:'2026-09-25', name:'추석'},
+    {date:'2026-09-26', name:'추석 연휴'},
+    {date:'2026-10-03', name:'개천절'},
+    {date:'2026-10-05', name:'개천절 대체'},
+    {date:'2026-10-09', name:'한글날'},
+    {date:'2026-12-25', name:'크리스마스'},
+    // 2027
+    {date:'2027-01-01', name:'신정'},
+    {date:'2027-02-06', name:'설날 연휴'},
+    {date:'2027-02-07', name:'설날'},
+    {date:'2027-02-08', name:'설날 연휴'},
+    {date:'2027-02-09', name:'설날 대체'},
+    {date:'2027-03-01', name:'삼일절'},
+    {date:'2027-05-05', name:'어린이날'},
+    {date:'2027-05-13', name:'부처님오신날'},
+    {date:'2027-06-06', name:'현충일'},
+    {date:'2027-07-26', name:'제22대 대통령선거'},
+    {date:'2027-08-15', name:'광복절'},
+    {date:'2027-08-16', name:'광복절 대체'},
+    {date:'2027-10-03', name:'개천절'},
+    {date:'2027-10-04', name:'추석 연휴'},
+    {date:'2027-10-05', name:'추석'},
+    {date:'2027-10-06', name:'추석 연휴'},
+    {date:'2027-10-09', name:'한글날'},
+    {date:'2027-10-11', name:'한글날 대체'},
+    {date:'2027-12-25', name:'크리스마스'},
+    {date:'2027-12-27', name:'크리스마스 대체'},
+];
+
+/* 날짜 문자열 → 'YYYY-MM-DD' */
+function toYMD(d) {
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+/* 학기 중 법정공휴일 Set 반환 */
+function getKHSet(from, to) {
+    const s = new Set();
+    KH_HOLIDAYS.forEach(h => {
+        if (h.date >= toYMD(from) && h.date <= toYMD(to)) s.add(h.date);
+    });
+    return s;
+}
+
+/* 재량휴업일 Set 반환 */
+function getCustomHSet() {
+    const s = new Set();
+    (OC.customHolidays||[]).forEach(h => s.add(h.date));
+    return s;
+}
+
+/* 출근일 계산 (주말 + 법정공휴일 + 재량휴업일 제외) */
+function countWorkdays(from, to) {
+    const kh  = getKHSet(from, to);
+    const cus = getCustomHSet();
+    let c = 0, d = new Date(from);
+    while (d < to) {
+        const w   = d.getDay();
+        const ymd = toYMD(d);
+        if (w !== 0 && w !== 6 && !kh.has(ymd) && !cus.has(ymd)) c++;
+        d.setDate(d.getDate() + 1);
+    }
+    return Math.max(1, c);
+}
+function fmtTime(secs){
+    const h=Math.floor(secs/3600), m=Math.floor((secs%3600)/60), s=secs%60;
+    if(h>0) return `${h}시간 ${m}분`;
+    if(m>0) return `${m}분 ${s}초`;
+    return `${s}초`;
+}
+
+/* ══════════════════════════════════════
+   초기화
+══════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+    applyColor(localStorage.getItem('teacher-dash-color')||'theme-color-dark');
+    applyFont(localStorage.getItem('teacher-dash-font')||'theme-font-nanum');
+    load();
+    updateClock(); setInterval(updateClock, 1000);
+    updateWeather();
+    renderFolders();
+    tickOasis(); setInterval(tickOasis, 1000);
+});
+
+document.addEventListener('keydown', e => {
+    if (e.key==='Escape') {
+        document.getElementById('theme-menu').style.display='none';
+        closeOasisSettings();
+    }
+    if ((e.ctrlKey||e.metaKey)&&e.key==='Enter') {
+        if (document.getElementById('oasis-modal').classList.contains('open')) saveOasisSettings();
+    }
+});
+</script>
+</body>
+</html>
